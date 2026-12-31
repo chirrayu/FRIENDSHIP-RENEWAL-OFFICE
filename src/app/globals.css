@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-fro-bg: #101010;
+  --color-fro-surface: #191919;
+  --color-fro-surface-2: #222222;
+  --color-fro-red: #f04438;
+  --color-fro-red-dark: #c92535;
+  --color-fro-text: #e9e6df;
+  --color-fro-muted: #a6a39d;
+  --color-fro-border: #393834;
+  --color-fro-border-crimson: rgba(240, 68, 56, 0.28);
+  --color-fro-success: #64c78b;
+  --color-fro-warning: #e5b85c;
+}
+
+:root {
+  color-scheme: dark;
+  --fro-bg: #101010;
+  --fro-surface: #191919;
+  --fro-surface-2: #222222;
+  --fro-red: #f04438;
+  --fro-text: #e9e6df;
+  --fro-muted: #a6a39d;
+  --fro-border: #393834;
+  --fro-success: #64c78b;
+  --fro-warning: #e5b85c;
+}
+
+html,
+body {
+  background-color: #101010;
+  color: #e9e6df;
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: #f04438;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: #f04438;
+  color: #ffffff;
+}
+
+/* Subtle tactical grid texture matching the reference dossier cards */
+.fro-grid-bg {
+  background-color: #151214;
+  background-image:
+    linear-gradient(to right, rgba(240, 68, 56, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 68, 56, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.fro-panel {
+  background-color: #191919;
+  border: 1px solid #393834;
+  border-radius: 10px;
+}
+
+.fro-panel-crimson {
+  background-color: #171214;
+  border: 1px solid rgba(240, 68, 56, 0.28);
+  border-radius: 10px;
+}
+
+.fro-headline {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 0.94;
+}
+
+.fro-mono-label {
+  font-family: var(--font-dm-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Official dossier barcode effect */
+.fro-barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #e9e6df 0px,
+    #e9e6df 2px,
+    transparent 2px,
+    transparent 4px,
+    #e9e6df 4px,
+    #e9e6df 5px,
+    transparent 5px,
+    transparent 8px,
+    #e9e6df 8px,
+    #e9e6df 11px,
+    transparent 11px,
+    transparent 13px
+  );
+}
+
+/* Subtle animated underline utility for secondary links */
+.fro-link-underline {
+  position: relative;
+}
+
+.fro-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: #f04438;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fro-link-underline:hover::after,
+.fro-link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Animated sheen sweeping across the primary renewal CTA */
+@keyframes fro-sheen {
+  0%,
+  55% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.fro-renewal-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  animation: fro-sheen 3.2s ease-in-out infinite;
+}
+
+/* Pulsing ring used on success / approved panels */
+@keyframes fro-halo {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(240, 68, 56, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(240, 68, 56, 0);
+  }
+}
+
+.fro-approved-halo {
+  animation: fro-halo 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
