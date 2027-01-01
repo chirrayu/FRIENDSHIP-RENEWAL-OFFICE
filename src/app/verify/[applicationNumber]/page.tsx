@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
+import { DownloadCardPdfButton } from "@/components/DownloadCardPdfButton";
 import { Footer } from "@/components/Footer";
 import { MemeReaction } from "@/components/MemeReaction";
 import { Navbar } from "@/components/Navbar";
@@ -273,10 +274,29 @@ export default async function PublicVerificationDetailPage({
               </dl>
 
               <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-[#393834]/70 pt-4">
-                <span
-                  className="fro-barcode block h-5 w-44 opacity-80 sm:w-56"
-                  aria-hidden="true"
-                />
+                <div className="flex flex-col gap-3">
+                  <span
+                    className="fro-barcode block h-5 w-44 opacity-80 sm:w-56"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <DownloadCardPdfButton
+                      label="DOWNLOAD PUBLIC PDF ID"
+                      card={{
+                        membershipNumber: result.application_number ?? decoded,
+                        tier: tierConfig.id,
+                        statusLabel: presentation.stamp,
+                        stampLabel: presentation.stamp,
+                        stampTone: presentation.tone,
+                        issueDate: result.created_at ?? filedDate,
+                        expiryDate: result.valid_until ?? validUntil,
+                        memberOneName: "REDACTED IN PUBLIC RECORD",
+                        assetKey: presentation.meme,
+                        isPublicExtract: true,
+                      }}
+                    />
+                  </div>
+                </div>
                 <AnimatedStamp
                   label={presentation.stamp}
                   tone={presentation.tone}

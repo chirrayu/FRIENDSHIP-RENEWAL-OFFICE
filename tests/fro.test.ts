@@ -500,6 +500,29 @@ describe("Account-free architecture guards", () => {
     expect(treeExperience).not.toContain("personalMessage");
   });
 
+  it("supports downloadable PDF Friendship ID cards without exposing private data on public verify", () => {
+    const pdfLib = fs.readFileSync(
+      path.join(ROOT, "src/lib/pdf/friendship-card-pdf.ts"),
+      "utf8"
+    );
+    expect(pdfLib).toContain('await import("jspdf")');
+    expect(pdfLib).toContain("downloadFriendshipCardPdf");
+
+    const membershipCard = fs.readFileSync(
+      path.join(ROOT, "src/components/MembershipCard.tsx"),
+      "utf8"
+    );
+    expect(membershipCard).toContain("DownloadCardPdfButton");
+
+    const verifyDetail = fs.readFileSync(
+      path.join(ROOT, "src/app/verify/[applicationNumber]/page.tsx"),
+      "utf8"
+    );
+    expect(verifyDetail).toContain("DownloadCardPdfButton");
+    expect(verifyDetail).toContain("isPublicExtract: true");
+    expect(verifyDetail).toContain("REDACTED IN PUBLIC RECORD");
+  });
+
   it("uses server-side validation, spam guard and a server-only Supabase client in the submission handler", () => {
     const route = fs.readFileSync(
       path.join(ROOT, "src/app/api/renewals/route.ts"),

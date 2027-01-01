@@ -11,6 +11,7 @@ import { MascotReaction } from "@/components/motion/MascotReaction";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { getTierConfig, type MembershipTier } from "@/lib/tiers";
 import { FROMascot } from "./FROMascot";
+import { DownloadCardPdfButton } from "./DownloadCardPdfButton";
 import { MemeReaction } from "./MemeReaction";
 import { StatusBadge } from "./StatusBadge";
 
@@ -176,6 +177,24 @@ export function MembershipCard({
                     value={verifyUrl}
                     variant="button"
                     displayText="SHARE VERIFY LINK"
+                  />
+                )}
+                {!isSpecimen && (
+                  <DownloadCardPdfButton
+                    card={{
+                      membershipNumber,
+                      tier: tierConfig.id,
+                      statusLabel: status,
+                      stampLabel: stampConfig.label,
+                      stampTone: stampConfig.tone,
+                      issueDate,
+                      expiryDate,
+                      memberOneName,
+                      memberTwoName,
+                      verifyUrl,
+                      assetKey: tierConfig.asset,
+                      isSpecimen,
+                    }}
                   />
                 )}
               </div>
