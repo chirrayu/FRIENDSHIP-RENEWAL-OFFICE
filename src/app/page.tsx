@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, TreePine } from "lucide-react";
 import { ExpiryCountdown } from "@/components/ExpiryCountdown";
 import { Footer } from "@/components/Footer";
 import { FROMascot } from "@/components/FROMascot";
@@ -102,6 +102,17 @@ export default function HomePage() {
                     <ArrowRight className="h-4 w-4" />
                   </MagneticButton>
                 </div>
+
+                <Link
+                  href="/tree"
+                  className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-[#64C78B] uppercase transition-colors hover:text-[#86dfb0]"
+                >
+                  <TreePine className="h-3.5 w-3.5" />
+                  <span className="fro-link-underline">
+                    Visit the 3D Friendship Christmas Tree
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
               </ScrollReveal>
 
               <ScrollReveal delay={0.18}>

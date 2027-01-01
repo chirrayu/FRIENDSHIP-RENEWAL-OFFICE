@@ -8,6 +8,7 @@ import {
   Mail,
   MailCheck,
   ShieldCheck,
+  TreePine,
 } from "lucide-react";
 import { ConfettiBurst } from "@/components/ConfettiBurst";
 import { Footer } from "@/components/Footer";
@@ -467,6 +468,13 @@ export default async function RenewalSuccessPage({
                   >
                     <ShieldCheck className="h-3.5 w-3.5 text-[#64C78B]" aria-hidden="true" />
                     VIEW PUBLIC REGISTRY ENTRY
+                  </Link>
+                  <Link
+                    href="/tree"
+                    className="fro-link-underline inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] text-[#64C78B] uppercase"
+                  >
+                    <TreePine className="h-3.5 w-3.5" aria-hidden="true" />
+                    SPOT YOUR NAME ON THE 3D TREE
                   </Link>
                 </div>
               </div>

@@ -9,13 +9,14 @@ import { FROLogo } from "./FROLogo";
 import { StatusBadge } from "./StatusBadge";
 
 interface NavbarProps {
-  activeSection?: "office" | "renew" | "verify";
+  activeSection?: "office" | "renew" | "verify" | "tree";
 }
 
 const NAV_LINKS = [
   { key: "office", href: "/", label: "01 / THE OFFICE" },
   { key: "renew", href: "/renew", label: "02 / RENEW" },
   { key: "verify", href: "/verify", label: "03 / VERIFY" },
+  { key: "tree", href: "/tree", label: "04 / TREE" },
 ] as const;
 
 /**

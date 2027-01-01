@@ -461,11 +461,43 @@ describe("Account-free architecture guards", () => {
       "src/app/success/[applicationNumber]/page.tsx",
       "src/app/verify/page.tsx",
       "src/app/verify/[applicationNumber]/page.tsx",
+      "src/app/tree/page.tsx",
       "supabase/migrations/0001_renewal_applications.sql",
     ];
     for (const rel of requiredRoutes) {
       expect(fs.existsSync(path.join(ROOT, rel)), `Missing ${rel}`).toBe(true);
     }
+  });
+
+  it("exposes only names (never personal messages or emails) on the 3D Christmas tree feature", () => {
+    const dataLayer = fs.readFileSync(
+      path.join(ROOT, "src/lib/data/applications.ts"),
+      "utf8"
+    );
+    const treeFnStart = dataLayer.indexOf("export async function getApplicantTreeEntries");
+    expect(treeFnStart).toBeGreaterThan(-1);
+    const treeFnBody = dataLayer.slice(treeFnStart);
+
+    expect(treeFnBody).toContain(
+      '.select("id, applicant_name, friendship_tier, created_at")'
+    );
+    expect(treeFnBody).not.toContain('.select("*")');
+    expect(treeFnBody).not.toContain("row.personal_message");
+    expect(treeFnBody).not.toContain("row.applicant_email");
+    expect(treeFnBody).not.toContain("row.application_number");
+
+    const treeCanvas = fs.readFileSync(
+      path.join(ROOT, "src/components/tree/ChristmasTreeCanvas.tsx"),
+      "utf8"
+    );
+    const treeExperience = fs.readFileSync(
+      path.join(ROOT, "src/components/tree/ChristmasTreeExperience.tsx"),
+      "utf8"
+    );
+    expect(treeCanvas).not.toContain("personal_message");
+    expect(treeCanvas).not.toContain("personalMessage");
+    expect(treeExperience).not.toContain("personal_message");
+    expect(treeExperience).not.toContain("personalMessage");
   });
 
   it("uses server-side validation, spam guard and a server-only Supabase client in the submission handler", () => {

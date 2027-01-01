@@ -1,7 +1,9 @@
 import { createSupabaseAdminClient, createSupabasePublicClient } from "@/lib/supabase/server";
+import { getTierConfig } from "@/lib/tiers";
 import type {
   PublicVerificationResult,
   RenewalApplicationRecord,
+  TreeApplicantEntry,
 } from "@/lib/types";
 import type { RenewalApplicationInput } from "@/lib/validations";
 
@@ -126,5 +128,76 @@ export async function getPublicApplicationStatus(
     ok: true,
     configured: true,
     result: (data as PublicVerificationResult | null) ?? { found: false },
+  };
+}
+
+export interface TreeApplicantsResult {
+  ok: boolean;
+  configured: boolean;
+  entries: TreeApplicantEntry[];
+  message?: string;
+}
+
+interface TreeApplicantRow {
+  id: string;
+  applicant_name: string | null;
+  friendship_tier: string | null;
+  created_at: string;
+}
+
+/**
+ * Loads applicant names for the public 3D Friendship Christmas Tree.
+ *
+ * Strictly projects only `id`, `applicant_name`, `friendship_tier`, and
+ * `created_at` so private fields (`personal_message`, `applicant_email`,
+ * `friend_email`, and `application_number`) never leave the database.
+ */
+export async function getApplicantTreeEntries(): Promise<TreeApplicantsResult> {
+  const supabase = createSupabaseAdminClient();
+  if (!supabase) {
+    return { ok: false, configured: false, entries: [] };
+  }
+
+  const { data, error } = await supabase
+    .from("renewal_applications")
+    .select("id, applicant_name, friendship_tier, created_at")
+    .neq("status", "declined")
+    .order("created_at", { ascending: false })
+    .limit(200);
+
+  if (error) {
+    console.error("[FRO] Failed to load tree applicant names:", error.message);
+    return {
+      ok: false,
+      configured: true,
+      entries: [],
+      message: "Could not load the ornament registry right now.",
+    };
+  }
+
+  const rows = (data as TreeApplicantRow[] | null) ?? [];
+  const seen = new Set<string>();
+  const entries: TreeApplicantEntry[] = [];
+
+  for (const row of rows) {
+    const trimmed = row.applicant_name?.trim() ?? "";
+    if (!trimmed) continue;
+
+    const dedupeKey = trimmed.toLowerCase();
+    if (seen.has(dedupeKey)) continue;
+    seen.add(dedupeKey);
+
+    entries.push({
+      id: row.id,
+      name: trimmed.slice(0, 80),
+      tier: getTierConfig(row.friendship_tier).id,
+      createdAt: row.created_at,
+    });
+  }
+
+  return {
+    ok: true,
+    configured: true,
+    entries,
   };
 }

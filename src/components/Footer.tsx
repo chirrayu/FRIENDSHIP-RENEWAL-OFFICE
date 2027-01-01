@@ -28,6 +28,12 @@ export function Footer() {
             FILE FORM FRO-02
           </Link>
           <Link
+            href="/tree"
+            className="fro-link-underline py-0.5 transition-colors hover:text-[#64C78B]"
+          >
+            3D TREE
+          </Link>
+          <Link
             href="/verify"
             className="fro-link-underline py-0.5 transition-colors hover:text-[#E9E6DF]"
           >

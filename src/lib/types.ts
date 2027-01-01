@@ -28,6 +28,17 @@ export interface PublicVerificationResult {
   valid_until?: string;
 }
 
+/**
+ * Privacy-safe entry for the public 3D Friendship Christmas Tree.
+ * Intentionally excludes emails, personal messages, and application numbers.
+ */
+export interface TreeApplicantEntry {
+  id: string;
+  name: string;
+  tier: MembershipTier;
+  createdAt: string;
+}
+
 export interface EmailDeliverySummary {
   status: "sent" | "not_configured" | "failed";
   detail: string;
